@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Summarize Linux pressure stall information by time window"""
 import sys
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 linux-psi.py [10|60|300]")
+    print(__doc__)
+    print('Pipe /proc/pressure/io, /proc/pressure/memory or /proc/pressure/cpu. Choose a 10, 60 or 300 second average. Default: 10 seconds.')
+    print('Example: python3 linux-psi.py 60 < example.txt')
+    sys.exit(0)
+
 window = sys.argv[1] if len(sys.argv)>1 else '10'
 if window not in ('10','60','300'):
     sys.exit('Choose 10, 60 or 300 seconds')

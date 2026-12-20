@@ -20,6 +20,18 @@ class Cases(unittest.TestCase):
             self.check([], 'some avg10=' + bad, None)
         self.check([], 'full avg10=100', 'full: 100.00% stalled over 10s')
 
+    def test_help(self):
+        for flag in ("-h", "--help"):
+            with self.subTest(flag=flag):
+                result = subprocess.run(
+                    [sys.executable, SCRIPT, flag], input="invalid input",
+                    capture_output=True, text=True, timeout=5,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f"Usage: python3 {SCRIPT.name}", result.stdout)
+                self.assertIn("Example:", result.stdout)
+                self.assertEqual(result.stderr, "")
+
     def test_examples(self):
         self.check(['10'], 'some avg10=1.2', 'some: 1.20% stalled over 10s')
         self.check(['20'], '', None)
