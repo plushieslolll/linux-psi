@@ -11,4 +11,10 @@ for line in sys.stdin:
     values = dict(p.split('=',1) for p in parts)
     if 'avg'+window not in values:
         sys.exit('Missing pressure average')
-    print(f"{kind}: {float(values['avg'+window]):.2f}% stalled over {window}s")
+    try:
+        average = float(values['avg'+window])
+    except ValueError:
+        sys.exit('Expected a numeric pressure average')
+    if not 0 <= average <= 100:
+        sys.exit('Pressure average must be between 0 and 100')
+    print(f'{kind}: {average:.2f}% stalled over {window}s')

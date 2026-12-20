@@ -22,3 +22,7 @@ Replace example.txt with your own input or pipe text to the script.
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+Pressure averages must be finite percentages between 0 and 100. Invalid values now cause an error instead of a misleading report.
