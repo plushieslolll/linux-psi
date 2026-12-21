@@ -19,6 +19,20 @@ full: 0.02% stalled over 60s
 
 Replace example.txt with your own input or pipe text to the script.
 
+## JSON Lines
+
+Write pressure windows as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 linux-psi.py --jsonl 60 < example.txt
+```
+
+First output record
+
+```json
+{"kind": "some", "window_seconds": 60, "stalled_percent": 1.35}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
