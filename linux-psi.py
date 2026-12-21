@@ -16,7 +16,12 @@ for line in sys.stdin:
     if not line.strip():
         continue
     kind, *parts = line.split()
-    values = dict(p.split('=',1) for p in parts)
+    values = {}
+    for part in parts:
+        key, sep, value = part.partition('=')
+        if not sep or not key or not value or key in values:
+            sys.exit(f'Invalid pressure field: {part}')
+        values[key] = value
     if 'avg'+window not in values:
         sys.exit('Missing pressure average')
     try:
